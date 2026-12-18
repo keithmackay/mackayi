@@ -149,6 +149,14 @@
         "repo": "keithmackay/scanskillsafety-skill"
       },
       "description": "v1.5.0 — Claude/Codex/Gemini skill: Offline safety scan of skills, plugins and MCP servers before you install them, with --deep for the exact commit, every file, its packages and where they come from, an optional Claude reading, and an offer to send findings to findsafeskills (only on your yes)"
+    },
+    {
+      "name": "fix-mcp-scope",
+      "source": {
+        "source": "github",
+        "repo": "keithmackay/fix-mcp-scope"
+      },
+      "description": "v1.0.0 — Claude skill: audits a project's MCP servers, shows token costs, and disables the ones it doesn't use"
     }
   ]
 }

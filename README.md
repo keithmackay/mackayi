@@ -67,11 +67,12 @@ These are grouped by purpose below (a README-level convention only — `marketpl
 
 ### Monitoring & Optimization
 
-| Plugin                          | Version | Repo                                                                    |
-| ------------------------------- | ------- | ----------------------------------------------------------------------- |
-| [`sessionstats`](#sessionstats) | v1.1.0  | [keithmackay/sessionstats](https://github.com/keithmackay/sessionstats) |
-| [`tokentamer`](#tokentamer)     | v1.6.0  | [keithmackay/tokentamer](https://github.com/keithmackay/tokentamer)     |
-| [`do-retro`](#do-retro)         | v1.2.0  | [keithmackay/do-retro](https://github.com/keithmackay/do-retro)         |
+| Plugin                            | Version | Repo                                                                      |
+| --------------------------------- | ------- | ------------------------------------------------------------------------- |
+| [`sessionstats`](#sessionstats)   | v1.1.0  | [keithmackay/sessionstats](https://github.com/keithmackay/sessionstats)   |
+| [`tokentamer`](#tokentamer)       | v1.6.0  | [keithmackay/tokentamer](https://github.com/keithmackay/tokentamer)       |
+| [`do-retro`](#do-retro)           | v1.2.0  | [keithmackay/do-retro](https://github.com/keithmackay/do-retro)           |
+| [`fix-mcp-scope`](#fix-mcp-scope) | v1.0.0  | [keithmackay/fix-mcp-scope](https://github.com/keithmackay/fix-mcp-scope) |
 
 ### Marketing
 
@@ -200,6 +201,12 @@ Fills in YAML frontmatter (`context`, `type`, `subtype`, `subsubtype`, `tags`) o
 Statically scans a skill, plugin, or MCP server for known prompt-injection, exfiltration, obfuscation, secret, and destructive-command patterns before it's installed, and reports a red/yellow/green rating with the file and line of every hit. Reads the target's own files (SKILL.md, plugin manifests, commands, agents, hooks, `.mcp.json`, and the scripts its skills and plugins bundle) from a GitHub/Gitea URL or a local path, fully offline apart from that host, and never runs the target's code. The same scanner produces the safety badge on [findsafeskills](https://findsafeskills.com) listings. `--deep` checks the exact commit you would install: every file with no caps, what runs at install and start-up, its packages against OSV and any that come from outside the official npm and PyPI registries, how it compares with findsafeskills' scan, and, if you agree to the plan, Claude reading every file in a locked-down `claude -p`; it names every service it contacts before sending anything. On a repository findsafeskills lists, it can offer to send its findings to findsafeskills, which reproduces each one and has a person review it before anything is shown; nothing is sent without your yes.
 
 [Help](https://github.com/keithmackay/scanskillsafety-skill/blob/main/help.md) · [Changelog](https://github.com/keithmackay/scanskillsafety-skill/blob/main/CHANGELOG.md)
+
+### fix-mcp-scope
+
+Audits every MCP server (claude.ai connectors, plugin servers, configured servers) for the project you are in, shows what each one costs, keeps the ones the project actually uses and disables the rest. It keeps servers the project has really called, whose stack it uses (Vercel, Stripe, Cloudflare) or that you list as always-enabled; everything else goes in one numbered table, disabled by default with your exceptions. It changes only that project's `disabledMcpServers` list in `~/.claude.json`, after a full backup, with a dry run, a read-back check and `--undo`. The change takes effect when a new session starts.
+
+[Help](https://github.com/keithmackay/fix-mcp-scope/blob/main/skills/fix-mcp-scope/help.md) · [Changelog](https://github.com/keithmackay/fix-mcp-scope/blob/main/CHANGELOG.md)
 
 ## Adding a plugin
 
